@@ -13,6 +13,22 @@ $XD = Join-Path $Here 'tools\xdelta3.exe'
 $Manifest = Join-Path $Here 'manifest.txt'
 
 function Ask($prompt) { (Read-Host $prompt).Trim().Trim('"') }
+
+# Opens a File Explorer folder picker. Falls back to typing the path if the picker can't open or is cancelled.
+function PickFolder($title) {
+  try {
+    Add-Type -AssemblyName System.Windows.Forms
+    $owner = New-Object System.Windows.Forms.Form -Property @{ TopMost = $true; ShowInTaskbar = $false; WindowState = 'Minimized' }
+    $dlg = New-Object System.Windows.Forms.FolderBrowserDialog
+    $dlg.Description = $title
+    $dlg.ShowNewFolderButton = $false
+    $res = $dlg.ShowDialog($owner)
+    $owner.Dispose()
+    if ($res -eq [System.Windows.Forms.DialogResult]::OK -and $dlg.SelectedPath) { Write-Host "  -> $($dlg.SelectedPath)"; return $dlg.SelectedPath }
+    Write-Host "  (no folder picked)"
+  } catch { Write-Host "  (folder picker not available)" }
+  return Ask "  Paste the path instead"
+}
 function Sha1($p) { (Get-FileHash -LiteralPath $p -Algorithm SHA1).Hash.ToLower() }
 
 Write-Host "Gundam Breaker 2 English Patch" -ForegroundColor Cyan
@@ -22,11 +38,13 @@ $Interactive = -not $Game
 if (-not $Game) {
   Write-Host "GAME folder = your decrypted disc dump, the folder that has PS3_GAME inside it."
   Write-Host "(In RPCS3: right-click the game > Open Game Folder, then go up one level if you're inside PS3_GAME.)"
-  $Game = Ask "Paste the GAME folder path"
+  Write-Host "A folder picker will open. Select the GAME folder."
+  $Game = PickFolder "Select the GAME folder (the one that contains PS3_GAME)"
 }
 if (-not $Update) {
   Write-Host "`nUPDATE folder = the installed 1.03 update: <RPCS3 folder>\dev_hdd0\game\BLAS50770"
-  $Update = Ask "Paste the UPDATE folder path"
+  Write-Host "A folder picker will open. Select the UPDATE folder."
+  $Update = PickFolder "Select the UPDATE folder: <RPCS3 folder>\dev_hdd0\game\BLAS50770"
 }
 if (-not $Out) { $Out = Join-Path $Here 'GB2_English_Output' }
 if ($Interactive -and -not $Merged) {

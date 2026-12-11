@@ -33,7 +33,7 @@ Other versions (Japan BLJS10286, etc.) are **not** supported. The patcher checks
 
 Download this repository (green **Code** button > **Download ZIP**) and unzip it.
 
-**Windows:** double-click `patch.bat` and paste the two folder paths when asked:
+**Windows:** double-click `patch.bat`. A File Explorer folder picker opens twice. Select these two folders (if you cancel, you can paste the path instead):
 
 - **GAME folder**: the folder that contains `PS3_GAME` (RPCS3: right-click the game > Open Game Folder)
 - **UPDATE folder**: `<RPCS3 folder>\dev_hdd0\game\BLAS50770` (RPCS3: right-click the game > Open Install Folder)
