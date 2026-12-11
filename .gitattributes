@@ -1,0 +1,7 @@
+* text=auto
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+*.sh text eol=lf
+*.xdelta binary
+*.exe binary
+tools/xdelta3-linux-x64 binary
