@@ -1,0 +1,7 @@
+GB2_English_Output/
+*.iso
+*.dat
+*.usm
+EBOOT.BIN
+EBOOT.elf
+__pycache__/

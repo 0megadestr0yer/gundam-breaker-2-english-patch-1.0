@@ -1,0 +1,26 @@
+Version: 1.2
+
+PPU-2eca05b2a2373cd7d53454ecce75b24d6e3a9f46:
+  "English startup prompt":
+    Games:
+      "Gundam Breaker 2":
+        BLAS50770: [ All ]
+    Author: "GB2 English Patch"
+    Patch Version: 1.0
+    Notes: "Startup dialect prompt: Choose which button to press / This is English / This is Not"
+    Patch:
+      - [ be32, 0x00A336E4, 0x43686F6F ]
+      - [ be32, 0x00A336E8, 0x73652077 ]
+      - [ be32, 0x00A336EC, 0x68696368 ]
+      - [ be32, 0x00A336F0, 0x20627574 ]
+      - [ be32, 0x00A336F4, 0x746F6E20 ]
+      - [ be32, 0x00A336F8, 0x746F2070 ]
+      - [ be32, 0x00A336FC, 0x72657373 ]
+      - [ be32, 0x00A3370C, 0x54686973 ]
+      - [ be32, 0x00A33710, 0x20697320 ]
+      - [ be32, 0x00A33714, 0x456E676C ]
+      - [ be32, 0x00A33718, 0x69736820 ]
+      - [ be32, 0x00A33728, 0x54686973 ]
+      - [ be32, 0x00A3372C, 0x20697320 ]
+      - [ be32, 0x00A33730, 0x4E6F7400 ]
+      - [ be32, 0x00A33734, 0x00000000 ]
